@@ -1,0 +1,48 @@
+%h1 Neues Buchexemplar
+
+= form_with(model: @book_instance, local: true) do |f|
+  - if @book_instance.errors.any?
+    #error_explanation
+      %h2= "#{pluralize(@book_instance.errors.count, "Fehler")} verhinderten das Speichern dieses Buchexemplars:"
+      %ul
+        - @book_instance.errors.full_messages.each do |msg|
+          %li= msg
+
+  .field
+    = f.label :book_id, "Buch"
+    = f.collection_select :book_id, Book.all, :id, :title, prompt: "Buch auswählen"
+
+  .field
+    = f.label :shelfmark, "Signatur"
+    = f.text_field :shelfmark
+
+  .field
+    = f.label :purchased_at, "Kaufdatum"
+    = f.date_field :purchased_at
+
+  .field
+    = f.label :lended_by_id, "Ausgegeben von"
+    = f.collection_select :lended_by_id, User.all, :id, :name, prompt: "Benutzer auswählen"
+
+  .field
+    = f.label :reserved_by_id, "Reserviert von"
+    = f.collection_select :reserved_by_id, User.all, :id, :name, prompt: "Benutzer auswählen"
+
+  .field
+    = f.label :checkout_at, "Ausgeliehen am"
+    = f.datetime_field :checkout_at
+
+  .field
+    = f.label :due_at, "Fällig am"
+    = f.date_field :due_at
+
+  .field
+    = f.label :returned_at, "Zurückgegeben am"
+    = f.datetime_field :returned_at
+
+  .field
+    = f.label :user_id, "Entliehen durch"
+    = f.collection_select :user_id, User.all, :id, :name, prompt: "Benutzer auswählen"
+
+  .actions
+    = f.submit "Speichern"

@@ -1,0 +1,37 @@
+%h1 Listing users
+
+%table
+  %thead
+    %tr
+      %th ID
+      %th Name
+      %th Family Name
+      %th Given Name
+      %th Email
+      %th Address
+      %th Blocked
+      %th Admin
+      %th Remarks
+      %th
+      %th
+      %th
+
+  %tbody
+    - @users.each do |user|
+      %tr
+        %td= user.id
+        %td= user.name
+        %td= user.family_name
+        %td= user.given_name
+        %td= user.email
+        %td= user.address
+        %td= user.blocked
+        %td= user.admin || user.is_admin
+        %td= user.remarks
+        %td= link_to 'Show', user
+        %td= link_to 'Edit', edit_user_path(user)
+        %td= button_to 'Destroy', user, method: :delete, data: { confirm: 'Are you sure?' }
+
+%br
+
+= link_to 'New User', new_user_path

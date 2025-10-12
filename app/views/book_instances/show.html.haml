@@ -1,0 +1,41 @@
+%p#notice= notice
+
+%p
+  %b Buch:
+  = @book_instance.book.title if @book_instance.book
+
+%p
+  %b Signatur:
+  = @book_instance.shelfmark
+
+%p
+  %b Kaufdatum:
+  = @book_instance.purchased_at
+
+%p
+  %b Ausgegeben von:
+  = @book_instance.lended_by.full_name if @book_instance.lended_by
+
+%p
+  %b Reserviert von:
+  = @book_instance.reserved_by.full_name if @book_instance.reserved_by
+
+%p
+  %b Ausgeliehen am:
+  = @book_instance.checkout_at
+
+%p
+  %b Fällig am:
+  = @book_instance.due_at
+
+%p
+  %b Zurückgegeben am:
+  = @book_instance.returned_at
+
+%p
+  %b Entliehen durch:
+  = @book_instance.user.full_name if @book_instance.user
+
+= link_to 'Bearbeiten', edit_book_instance_path(@book_instance)
+\|
+= link_to 'Zurück', book_instances_path

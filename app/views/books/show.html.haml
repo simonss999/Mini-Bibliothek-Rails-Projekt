@@ -1,0 +1,23 @@
+%p#notice= notice
+
+%p
+  %b Titel:
+  = @book.title
+%p
+  %b Verlag:
+  = @book.publisher
+%p
+  %b Erscheinungsjahr:
+  = @book.pub_year
+%p
+  %b Ausgabe:
+  = @book.edition
+%p
+  %b ISBN:
+  = @book.isbn
+
+- if current_user&.is_admin?
+  = link_to 'Bearbeiten', edit_book_path(@book)
+  \|
+
+= link_to 'Zurück', books_path

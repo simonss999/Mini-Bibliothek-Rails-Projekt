@@ -1,0 +1,49 @@
+%h1 Benutzer Details
+
+%p
+  %b ID:
+  = @user.id
+
+%p
+  %b Name:
+  = @user.name
+
+%p
+  %b Familienname:
+  = @user.family_name
+
+%p
+  %b Vorname:
+  = @user.given_name
+
+%p
+  %b E-Mail:
+  = @user.email
+
+%p
+  %b Adresse:
+  = @user.address
+
+%p
+  %b Gesperrt:
+  = @user.blocked
+
+%p
+  %b Admin:
+  = @user.admin || @user.is_admin
+
+%p
+  %b Bemerkungen:
+  = @user.remarks
+
+%p
+  %b Erstellt am:
+  = @user.created_at.strftime("%d.%m.%Y %H:%M")
+
+%p
+  %b Aktualisiert am:
+  = @user.updated_at.strftime("%d.%m.%Y %H:%M")
+
+= link_to 'Edit', edit_user_path(@user)
+\|
+= link_to 'Zurück zur Liste', users_path

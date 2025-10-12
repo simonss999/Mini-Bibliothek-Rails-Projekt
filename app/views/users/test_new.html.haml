@@ -1,0 +1,19 @@
+%h1 Test Formular
+
+%form{action: users_path, method: "post"}
+  = hidden_field_tag :authenticity_token, form_authenticity_token
+  
+  %div
+    %label Name:
+    %input{type: "text", name: "user[name]", required: true}
+  
+  %div
+    %label Email:
+    %input{type: "email", name: "user[email]", required: true}
+    
+  %div
+    %label Password:
+    %input{type: "password", name: "user[password]", required: true}
+    
+  %div
+    %input{type: "submit", value: "Erstellen"}

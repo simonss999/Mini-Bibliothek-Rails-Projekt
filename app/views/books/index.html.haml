@@ -1,0 +1,30 @@
+%h1 Bücherliste
+
+%table
+  %thead
+    %tr
+      %th Titel
+      %th Verlag
+      %th Erscheinungsjahr
+      %th Ausgabe
+      %th ISBN
+      %th Aktionen
+
+  %tbody
+    - @books.each do |book|
+      %tr
+        %td= book.title
+        %td= book.publisher
+        %td= book.pub_year
+        %td= book.edition
+        %td= book.isbn
+        %td
+          = link_to 'Anzeigen', book
+          - if current_user&.is_admin?
+            = link_to 'Bearbeiten', edit_book_path(book)
+            = button_to 'Löschen', book, method: :delete, data: { confirm: 'Sind Sie sicher?' }
+
+%br
+
+- if current_user&.is_admin?
+  = link_to 'Neues Buch', new_book_path

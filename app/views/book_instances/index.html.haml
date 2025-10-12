@@ -1,0 +1,58 @@
+%h1 Exemplarliste
+- if flash[:notice]
+  .alert.alert-success= flash[:notice]
+- elsif flash[:alert]
+  .alert.alert-danger= flash[:alert]
+
+%table
+  %thead
+    %tr
+      %th Buch
+      %th Signatur
+      %th Kaufdatum
+      - if current_user&.is_admin?
+        %th Ausgegeben von
+        %th Reserviert von
+        %th Ausgeliehen am
+        %th Fällig am
+        %th Zurückgegeben am
+        %th Entliehen durch
+      %th Status
+      %th Aktionen
+
+  %tbody
+    - @book_instances.each do |instance|
+      %tr
+        %td= instance.book.title if instance.book
+        %td= instance.shelfmark
+        %td= instance.purchased_at.strftime("%d.%m.%Y") if instance.purchased_at
+
+        - if current_user&.is_admin?
+          %td= instance.lended_by.full_name if instance.lended_by
+          %td= instance.reserved_by.full_name if instance.reserved_by
+          %td= instance.checkout_at.strftime("%d.%m.%Y %H:%M") if instance.checkout_at
+          %td= instance.due_at.strftime("%d.%m.%Y") if instance.due_at
+          %td= instance.returned_at.strftime("%d.%m.%Y %H:%M") if instance.returned_at
+          %td= instance.user.full_name if instance.user
+
+        %td= instance.status
+        %td
+          - if current_user&.is_admin?
+            = link_to 'Anzeigen', instance
+            %br/
+            = link_to 'Bearbeiten', edit_book_instance_path(instance)
+            %br/
+            = button_to 'Löschen', instance, method: :delete, data: { confirm: 'Bist du sicher?' }
+            %br/
+            - if instance.status == 'available'
+              = button_to 'Ausleihen', do_borrow_book_instance_path(instance), method: :patch, class: 'btn btn-primary'
+            - elsif instance.status == 'borrowed'
+              = button_to 'Zurückgeben', return_book_instance_path(instance), method: :patch, class: 'btn btn-warning'
+
+          - elsif user_signed_in?
+            - if instance.status == 'available'
+              = link_to 'Ausleihen', borrow_book_instance_path(instance), class: 'btn btn-primary'
+            - elsif instance.status == 'borrowed'
+              - if instance.user == current_user
+                = button_to 'Zurückgeben', return_book_instance_path(instance), method: :patch, class: 'btn btn-warning'
+= link_to "Neues Buchexemplar anlegen", new_book_instance_path, class: "btn btn-primary"

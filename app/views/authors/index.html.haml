@@ -1,0 +1,26 @@
+%h1 Autorenliste
+
+%table
+  %thead
+    %tr
+      %th Nachname
+      %th Vorname
+      %th Zugehörigkeit
+      - if current_user&.is_admin?
+        %th Aktionen
+
+  %tbody
+    - @authors.each do |author|
+      %tr
+        %td= author.family_name
+        %td= author.given_name
+        %td= author.affiliation
+        %td= link_to 'Anzeigen', author, class: 'button'
+        - if current_user&.is_admin?
+          %td= link_to 'Bearbeiten', edit_author_path(author), class: 'button'
+          %td= button_to 'Löschen', author, method: :delete, data: { confirm: 'Bist du sicher?' }, class: 'button'
+
+%br
+
+- if current_user&.is_admin?
+  = link_to 'Neuer Autor', new_author_path, class: 'button'

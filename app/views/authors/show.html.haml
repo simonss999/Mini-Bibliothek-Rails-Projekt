@@ -1,0 +1,15 @@
+%p#notice= notice
+
+%p
+  %b Nachname:
+  = @author.family_name
+%p
+  %b Vorname:
+  = @author.given_name
+%p
+  %b Zugehörigkeit:
+  = @author.affiliation
+
+= link_to 'Bearbeiten', edit_author_path(@author)
+\|
+= link_to 'Zurück', authors_path

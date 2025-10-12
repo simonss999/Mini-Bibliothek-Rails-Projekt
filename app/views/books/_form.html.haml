@@ -1,0 +1,32 @@
+= form_with(model: @book, local: true) do |f|
+  - if @book.errors.any?
+    #error_explanation
+      %h2= "#{pluralize(@book.errors.count, 'Fehler')} verhinderten das Speichern:"
+      %ul
+        - @book.errors.full_messages.each do |msg|
+          %li= msg
+
+  %table
+    %tbody
+      %tr
+        %th= f.label :title, "Titel"
+        %td= f.text_field :title
+
+      %tr
+        %th= f.label :publisher, "Verlag"
+        %td= f.text_field :publisher
+
+      %tr
+        %th= f.label :pub_year, "Erscheinungsjahr"
+        %td= f.number_field :pub_year
+
+      %tr
+        %th= f.label :edition, "Ausgabe"
+        %td= f.number_field :edition
+
+      %tr
+        %th= f.label :isbn, "ISBN"
+        %td= f.text_field :isbn
+
+  .actions
+    = f.submit "Speichern", class: "button"

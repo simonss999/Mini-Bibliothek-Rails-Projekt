@@ -1,0 +1,30 @@
+%h1 Buch ausleihen
+
+= form_with(model: @book_instance, url: do_borrow_book_instance_path(@book_instance), method: :patch, scope: :book_instance, local: true) do |f|
+  - if @book_instance.errors.any?
+    #error_explanation
+      %h2= "#{pluralize(@book_instance.errors.count, 'Fehler')} verhinderten die Ausleihe:"
+      %ul
+        - @book_instance.errors.full_messages.each do |message|
+          %li= message
+
+  .field
+    = f.label :lended_by_id, "Ausgegeben von"
+    = f.collection_select :lended_by_id, User.all, :id, :full_name, prompt: "Bitte wählen"
+
+  .field
+    = f.label :reserved_by_id, "Reserviert von"
+    = f.collection_select :reserved_by_id, User.all, :id, :full_name, prompt: "Optional"
+
+  .field
+    = f.label :user_id, "Entliehen durch"
+    = f.collection_select :user_id, User.all, :id, :full_name, prompt: "Bitte wählen"
+
+  .field
+    = f.label :due_at, "Fällig am"
+    = f.date_field :due_at
+
+  .actions
+    = f.submit "Ausleihe speichern", class: "btn btn-primary"
+
+= link_to 'Zurück zur Liste', book_instances_path

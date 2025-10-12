@@ -1,0 +1,49 @@
+<h2>Registrieren</h2>
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+  <%= devise_error_messages! %>
+
+  <div class="field">
+    <%= f.label :name, "Vollständiger Name" %><br />
+    <%= f.text_field :name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :family_name, "Familienname" %><br />
+    <%= f.text_field :family_name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :given_name, "Vorname" %><br />
+    <%= f.text_field :given_name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :address, "Adresse" %><br />
+    <%= f.text_area :address %>
+  </div>
+
+  <div class="field">
+    <%= f.label :remarks, "Bemerkungen" %><br />
+    <%= f.text_area :remarks %>
+  </div>
+
+  <div class="field">
+    <%= f.label :email %><br />
+    <%= f.email_field :email, autofocus: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :password %> <i>(mind. 6 Zeichen)</i><br />
+    <%= f.password_field :password, autocomplete: "new-password" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :password_confirmation, "Passwort bestätigen" %><br />
+    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Registrieren" %>
+  </div>
+<% end %>
